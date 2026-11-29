@@ -1,0 +1,15 @@
+# The app lives in the Weather-App/ subfolder and is bundled with Parcel 1
+# (parcel-bundler), installed with npm (no lockfile is committed).
+[build]
+  base    = "Weather-App"
+  # Install dependencies explicitly so the `parcel` binary is always present,
+  # even when the build runs without the automatic dependency-install step.
+  command = "npm install && npm run build"
+  # Relative to the base directory: Parcel 1 writes its output to dist/ by default.
+  publish = "dist"
+
+[build.environment]
+  # Parcel 1 depends on the native `deasync` module, which ships prebuilt
+  # binaries per Node major version. Pin to Node 24 (has a prebuilt binary)
+  # so a change in the default Node version can't break the build.
+  NODE_VERSION = "24"
